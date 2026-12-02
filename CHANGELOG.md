@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 (unreleased)
+
+- Upgrade to Storybook 11 and its server-side component metadata. Align Bun 1.4.5 with CI and refresh Vite and Vitest tooling.
+
 ## 1.0.6 (unreleased)
 
 - Pin patched glob for the Storybook docgen dependency.
