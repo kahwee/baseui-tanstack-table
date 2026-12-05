@@ -4,6 +4,7 @@ import { BaseProvider, LightTheme } from 'baseui'
 import { Client as Styletron } from 'styletron-engine-atomic'
 import { Provider as StyletronProvider } from 'styletron-react'
 import { describe, expect, it } from 'vitest'
+import type { DataTableColumns } from '../types'
 import { CheckboxTable } from './checkbox-table'
 import { DataTable } from './data-table'
 
@@ -43,6 +44,33 @@ const testData: TestData[] = [
   { firstName: 'John', lastName: 'Doe', age: 30 },
   { firstName: 'Jane', lastName: 'Smith', age: 25 },
 ]
+
+describe.each([
+  { name: 'DataTable', Component: DataTable, columnCount: 3 },
+  { name: 'CheckboxTable', Component: CheckboxTable, columnCount: 4 },
+])('$name grouped columns', ({ Component, columnCount }) => {
+  const groupedColumns: DataTableColumns<TestData> = [
+    {
+      header: 'Person',
+      columns: [
+        { accessorKey: 'firstName', header: 'First Name' },
+        { accessorKey: 'lastName', header: 'Last Name' },
+        { accessorKey: 'age', header: 'Age' },
+      ],
+    },
+  ]
+
+  it.each([false, true])('spans every leaf column in the status row (loading: %s)', (isLoading) => {
+    render(
+      <Wrapper>
+        <Component data={[]} columns={groupedColumns} isLoading={isLoading} />
+      </Wrapper>,
+    )
+
+    const message = screen.getByText(isLoading ? 'Loading data...' : 'No data available')
+    expect(message.closest('td')).toHaveAttribute('colspan', String(columnCount))
+  })
+})
 
 describe('DataTable', () => {
   it('renders table headers correctly', () => {

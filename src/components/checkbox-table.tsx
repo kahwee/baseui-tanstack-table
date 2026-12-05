@@ -181,13 +181,13 @@ export function CheckboxTable<T extends RowData>({
         <StyledTableBody>
           {isLoading ? (
             <tr>
-              <td colSpan={table.getAllColumns().length}>
+              <td colSpan={table.getVisibleLeafColumns().length}>
                 <StyledTableLoadingMessage>Loading data...</StyledTableLoadingMessage>
               </td>
             </tr>
           ) : table.getRowModel().rows.length === 0 ? (
             <tr>
-              <td colSpan={table.getAllColumns().length}>
+              <td colSpan={table.getVisibleLeafColumns().length}>
                 <StyledTableEmptyMessage>{emptyMessage}</StyledTableEmptyMessage>
               </td>
             </tr>
