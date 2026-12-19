@@ -10,7 +10,7 @@ Sortable, searchable React tables built with Base Web and TanStack Table.
 ## Install locally
 
 `baseui-data-table@1.0.7` is an unpublished candidate. Build and install the local archive.
-From this checkout, use Bun 1.4.5:
+From this checkout, use Bun 1.5.0:
 
 ```sh
 bun ci
